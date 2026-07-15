@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintech Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>💰 FinDash</h1>
+        </div>
+        <nav class="nav-menu">
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                <span class="icon">📊</span>Dashboard
+            </a>
+            <a href="#portfolio" class="nav-item" data-section="portfolio">
+                <span class="icon">📈</span>Portfolio
+            </a>
+            <a href="#markets" class="nav-item" data-section="markets">
+                <span class="icon">🌍</span>Markets
+            </a>
+            <a href="#transactions" class="nav-item" data-section="transactions">
+                <span class="icon">💳</span>Transactions
+            </a>
+            <a href="#accounts" class="nav-item" data-section="accounts">
+                <span class="icon">🏦</span>Accounts
+            </a>
+            <a href="#settings" class="nav-item" data-section="settings">
+                <span class="icon">⚙️</span>Settings
+            </a>
+        </nav>
+        <div class="user-profile">
+            <div class="avatar">JD</div>
+            <div class="user-info">
+                <p class="user-name">John Doe</p>
+                <p class="user-email">john@example.com</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h2 class="page-title">Dashboard</h2>
+            </div>
+            <div class="header-right">
+                <input type="search" class="search-box" placeholder="Search transactions...">
+                <button class="notification-btn">🔔</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <!-- Key Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Total Balance</h3>
+                        <span class="metric-icon">💵</span>
+                    </div>
+                    <p class="metric-value">$124,580.50</p>
+                    <p class="metric-change positive">+2.5% from last month</p>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Portfolio Value</h3>
+                        <span class="metric-icon">📊</span>
+                    </div>
+                    <p class="metric-value">$89,250.00</p>
+                    <p class="metric-change positive">+5.2% this month</p>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Investments</h3>
+                        <span class="metric-icon">💎</span>
+                    </div>
+                    <p class="metric-value">$45,000.00</p>
+                    <p class="metric-change positive">+12.3% YTD</p>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Monthly Savings</h3>
+                        <span class="metric-icon">🏦</span>
+                    </div>
+                    <p class="metric-value">$5,250.00</p>
+                    <p class="metric-change">On track for goal</p>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Portfolio Performance</h3>
+                    <canvas id="performanceChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Asset Allocation</h3>
+                    <canvas id="allocationChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="recent-transactions">
+                <h3>Recent Transactions</h3>
+                <div class="transaction-list">
+                    <div class="transaction-item">
+                        <div class="transaction-icon">🛒</div>
+                        <div class="transaction-details">
+                            <p class="transaction-name">Amazon Purchase</p>
+                            <p class="transaction-date">Today at 2:30 PM</p>
+                        </div>
+                        <p class="transaction-amount negative">-$125.99</p>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-icon">💼</div>
+                        <div class="transaction-details">
+                            <p class="transaction-name">Salary Deposit</p>
+                            <p class="transaction-date">Yesterday at 9:00 AM</p>
+                        </div>
+                        <p class="transaction-amount positive">+$3,500.00</p>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-icon">🍔</div>
+                        <div class="transaction-details">
+                            <p class="transaction-name">Restaurant Bill</p>
+                            <p class="transaction-date">2 days ago</p>
+                        </div>
+                        <p class="transaction-amount negative">-$42.50</p>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-icon">📱</div>
+                        <div class="transaction-details">
+                            <p class="transaction-name">Mobile Plan</p>
+                            <p class="transaction-date">3 days ago</p>
+                        </div>
+                        <p class="transaction-amount negative">-$79.99</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="section">
+            <div class="portfolio-header">
+                <h2>Your Portfolio</h2>
+                <button class="btn-primary">+ Add Investment</button>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="portfolio-header-card">
+                        <h3>Apple Inc.</h3>
+                        <span class="ticker">AAPL</span>
+                    </div>
+                    <p class="shares">50 shares @ $150.00</p>
+                    <p class="value">Total: $7,500.00</p>
+                    <p class="gain positive">+$750.00 (+10%)</p>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-header-card">
+                        <h3>Tesla Inc.</h3>
+                        <span class="ticker">TSLA</span>
+                    </div>
+                    <p class="shares">30 shares @ $225.00</p>
+                    <p class="value">Total: $6,750.00</p>
+                    <p class="gain negative">-$300.00 (-4%)</p>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-header-card">
+                        <h3>Microsoft Corp.</h3>
+                        <span class="ticker">MSFT</span>
+                    </div>
+                    <p class="shares">25 shares @ $380.00</p>
+                    <p class="value">Total: $9,500.00</p>
+                    <p class="gain positive">+$1,200.00 (+14%)</p>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-header-card">
+                        <h3>S&P 500 ETF</h3>
+                        <span class="ticker">SPY</span>
+                    </div>
+                    <p class="shares">100 shares @ $450.00</p>
+                    <p class="value">Total: $45,000.00</p>
+                    <p class="gain positive">+$3,500.00 (+8%)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Markets Section -->
+        <section id="markets" class="section">
+            <h2>Market Data</h2>
+            <div class="markets-grid">
+                <div class="market-card">
+                    <h3>S&P 500</h3>
+                    <p class="market-index">5,234.80</p>
+                    <p class="market-change positive">+1.25% Today</p>
+                    <div class="market-sparkline">📈</div>
+                </div>
+                <div class="market-card">
+                    <h3>Nasdaq-100</h3>
+                    <p class="market-index">18,542.32</p>
+                    <p class="market-change positive">+2.10% Today</p>
+                    <div class="market-sparkline">📈</div>
+                </div>
+                <div class="market-card">
+                    <h3>Bitcoin</h3>
+                    <p class="market-index">$42,580.00</p>
+                    <p class="market-change positive">+5.30% Today</p>
+                    <div class="market-sparkline">📈</div>
+                </div>
+                <div class="market-card">
+                    <h3>Ethereum</h3>
+                    <p class="market-index">$2,250.00</p>
+                    <p class="market-change negative">-1.50% Today</p>
+                    <div class="market-sparkline">📉</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transactions Section -->
+        <section id="transactions" class="section">
+            <h2>Transaction History</h2>
+            <div class="transaction-filters">
+                <input type="date" class="filter-input">
+                <select class="filter-select">
+                    <option>All Types</option>
+                    <option>Deposits</option>
+                    <option>Withdrawals</option>
+                    <option>Transfers</option>
+                    <option>Payments</option>
+                </select>
+                <input type="search" class="filter-input" placeholder="Search...">
+            </div>
+            <table class="transactions-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>07/15/2026</td>
+                        <td>Salary Deposit</td>
+                        <td>Income</td>
+                        <td class="amount positive">+$3,500.00</td>
+                        <td><span class="status-badge completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>07/14/2026</td>
+                        <td>Stock Purchase - AAPL</td>
+                        <td>Investment</td>
+                        <td class="amount negative">-$7,500.00</td>
+                        <td><span class="status-badge completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>07/13/2026</td>
+                        <td>Utility Bill Payment</td>
+                        <td>Bills</td>
+                        <td class="amount negative">-$150.00</td>
+                        <td><span class="status-badge completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>07/12/2026</td>
+                        <td>Transfer to Savings</td>
+                        <td>Transfer</td>
+                        <td class="amount negative">-$1,000.00</td>
+                        <td><span class="status-badge pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>07/11/2026</td>
+                        <td>Online Purchase</td>
+                        <td>Shopping</td>
+                        <td class="amount negative">-$89.99</td>
+                        <td><span class="status-badge completed">Completed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Accounts Section -->
+        <section id="accounts" class="section">
+            <h2>My Accounts</h2>
+            <div class="accounts-grid">
+                <div class="account-card">
+                    <div class="account-type">Checking</div>
+                    <h3>Primary Checking</h3>
+                    <p class="account-number">•••• •••• •••• 5678</p>
+                    <p class="account-balance">$24,580.50</p>
+                    <button class="btn-secondary">View Details</button>
+                </div>
+                <div class="account-card">
+                    <div class="account-type savings">Savings</div>
+                    <h3>Emergency Fund</h3>
+                    <p class="account-number">•••• •••• •••• 9012</p>
+                    <p class="account-balance">$50,000.00</p>
+                    <button class="btn-secondary">View Details</button>
+                </div>
+                <div class="account-card">
+                    <div class="account-type investment">Investment</div>
+                    <h3>Brokerage Account</h3>
+                    <p class="account-number">ACC-INV-2024-1234</p>
+                    <p class="account-balance">$89,250.00</p>
+                    <button class="btn-secondary">View Details</button>
+                </div>
+                <div class="account-card">
+                    <div class="account-type crypto">Crypto</div>
+                    <h3>Cryptocurrency Wallet</h3>
+                    <p class="account-number">Wallet ID: 0x1A2B...</p>
+                    <p class="account-balance">$12,750.00</p>
+                    <button class="btn-secondary">View Details</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="section">
+            <h2>Settings</h2>
+            <div class="settings-container">
+                <div class="settings-group">
+                    <h3>Account Settings</h3>
+                    <label class="setting-item">
+                        <span>Email Notifications</span>
+                        <input type="checkbox" checked>
+                    </label>
+                    <label class="setting-item">
+                        <span>Push Notifications</span>
+                        <input type="checkbox" checked>
+                    </label>
+                    <label class="setting-item">
+                        <span>SMS Alerts</span>
+                        <input type="checkbox">
+                    </label>
+                </div>
+                <div class="settings-group">
+                    <h3>Display Preferences</h3>
+                    <label class="setting-item">
+                        <span>Dark Mode</span>
+                        <input type="checkbox" id="dark-mode-toggle">
+                    </label>
+                    <label class="setting-item">
+                        <span>Currency: USD</span>
+                        <select>
+                            <option>USD</option>
+                            <option>EUR</option>
+                            <option>GBP</option>
+                            <option>JPY</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="settings-group">
+                    <h3>Security</h3>
+                    <button class="btn-secondary">Change Password</button>
+                    <button class="btn-secondary">Enable 2FA</button>
+                    <button class="btn-secondary">View Login History</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
